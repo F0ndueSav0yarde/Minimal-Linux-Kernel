@@ -1,2 +1,3 @@
 # Minimal-Linux-Kernel
-This repository contains a script that automatically build a ready-to-use Linux kernel with minimal specifications
+
+Script qui compile un kernel Linux minimal prêt à être utilisé
