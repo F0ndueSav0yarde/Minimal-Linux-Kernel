@@ -187,4 +187,4 @@ gum style --border rounded --padding "0 1" --foreground 46 "Kernel Linux minimal
 printf "\n" &&
 gum style --foreground 245 "Vous pouvez lancer la commande suivante :" &&
 printf "\n" &&
-gum style --foreground 245 "qemu-system-x86_64 -kernel linux/arch/x86/boot/bzImage -initrd linux/initramfs.cpio.gz -m 512M -append \"console=ttyS0 rdinit=/init quiet\" -serial stdio -monitor none -display none -no-reboot"
+gum style --foreground 245 "qemu-system-x86_64 -kernel linux/arch/x86/boot/bzImage -initrd linux/initramfs.cpio.gz -m 512M -append \"console=ttyS0 rdinit=/init quiet\" -chardev stdio,id=s0,signal=off -serial chardev:s0 -monitor none -display none -no-reboot"
