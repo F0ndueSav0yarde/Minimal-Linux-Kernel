@@ -138,6 +138,8 @@ mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 mount -t devtmpfs devtmpfs /dev
 
+dmesg -n 1
+
 hostname -F /etc/hostname
 ifconfig lo 127.0.0.1 up
 ifconfig eth0 10.0.2.15 netmask 255.255.255.0 up
@@ -185,4 +187,4 @@ gum style --border rounded --padding "0 1" --foreground 46 "Kernel Linux minimal
 printf "\n" &&
 gum style --foreground 245 "Vous pouvez lancer la commande suivante :" &&
 printf "\n" &&
-gum style --foreground 245 "qemu-system-x86_64 -kernel linux/arch/x86/boot/bzImage -initrd linux/initramfs.cpio.gz -m 512M -append \"console=ttyS0 rdinit=/init loglevel=8\" -serial stdio -monitor none -display none -no-reboot"
+gum style --foreground 245 "qemu-system-x86_64 -kernel linux/arch/x86/boot/bzImage -initrd linux/initramfs.cpio.gz -m 512M -append \"console=ttyS0 rdinit=/init quiet\" -serial stdio -monitor none -display none -no-reboot"
